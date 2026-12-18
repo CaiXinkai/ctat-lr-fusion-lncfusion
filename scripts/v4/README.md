@@ -2,7 +2,15 @@
 
 移植自 [Atlas V4](https://github.com/CaiXinkai/fusion-longread-atlas/tree/main/analysis/pipeline/mature_isoform)。在仓库根目录运行，使用 Linux、Python 3.10+。每批数据使用独立的新目录。prepare 只执行一次，RNA 阶段保留 SAM 和样本检查点。
 
-## 从旧 CTAT_output 开始
+## MCF7_CTL 和 MCF7_E2 一键补跑
+
+在 liulab3 的仓库根目录执行 `THREADS=8 bash scripts/run_mcf7_ctl_e2.sh`。
+只读 /data4/cxk/CTAT_LncFusion 下两份 final 和 /data3/LFF_data/data 下对应的 pass.fq.gz。
+结果写到 /data4/cxk/CTAT_LncFusion/CTL_E2_v4/isoform_orf.tsv。
+首次运行要求输出目录尚不存在。prepare 成功后可加参数 `rna` 从重建续跑，或加 `orf` 仅续跑功能分析。
+重新从头跑时用 RUN_DIR 指定新路径。下文列出分步命令。
+
+## 其他数据可选的旧 CTAT_output 入口（本批跳过）
 
 ```bash
 conda activate longread_fusion
