@@ -1,5 +1,12 @@
 # FASTQ → BAM → CTAT-LR-Fusion（LncFusion 库）→ fusion isoform 序列
 
+## 当前 RNA 与 ORF 分析入口
+
+鉴定完成后按 [V4 操作说明](scripts/v4/README.md) 运行 `scripts/run_v4.sh`。
+支持既有 CTAT_output 的 core 目录，或本项目的 01 聚类表与原始 FASTQ。
+下文单样本代表 FASTA 供结构追溯。正式 ORF 输入使用 V4 重新比对并重建的全部成功序列。
+V4 保留重建失败记录，端点标签仅用于解释。原有鉴定命令不会自动启动 ORF。
+
 本项目是一个用于长读长 fusion RNA 检测的单入口流程，使用
 [CTAT-LR-Fusion](https://github.com/TrinityCTAT/CTAT-LR-fusion) 和扩展后的
 LncFusion CTAT 参考库（LncBook v2 + GENCODE v42，GRCh38/hg38）。
