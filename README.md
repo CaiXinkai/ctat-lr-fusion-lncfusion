@@ -2,6 +2,16 @@
 
 ## 当前 RNA 与 ORF 分析入口
 
+**[MCF7 CTL 与 E2 补跑指南及脚本功能表](MCF7_V4.md)** · [双样本入口代码](scripts/run_mcf7_ctl_e2.sh)
+
+已有两个样本的 CTAT 最终表、实体表、参考 FASTA 和原始 FASTQ 时，在实验室服务器的仓库根目录运行以下命令。
+
+```bash
+THREADS=16 bash scripts/run_mcf7_ctl_e2.sh
+```
+
+结果汇总到 `CTL_E2_v4/isoform_orf.tsv`。脚本使用预设服务器路径，首次运行需使用新输出目录。
+
 鉴定完成后按 [V4 操作说明](scripts/v4/README.md) 运行 `scripts/run_v4.sh`。
 支持既有 CTAT_output 的 core 目录，或本项目的 01 聚类表与原始 FASTQ。
 下文单样本代表 FASTA 供结构追溯。正式 ORF 输入使用 V4 重新比对并重建的全部成功序列。
